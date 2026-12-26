@@ -1,94 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add Items with Price</title>
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f9f9f9;
-      margin: 0;
-      padding: 20px;
-    }
-    h1 {
-      text-align: center;
-      color: #2196f3;
-    }
-    .form-container {
-      max-width: 400px;
-      margin: 0 auto;
-      background: blue;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-    input {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-    button {
-      width: 100%;
-      padding: 10px;
-      background-color: #e91e63;
-      color: pink;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:hover {
-      background-color: #d81b60;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-      margin-top: 20px;
-    }
-    li {
-      background: #fff;
-      margin: 8px 0;
-      padding: 12px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-    .price {
-      color: #2196f3;
-      font-weight: bold;
-    }
-  </style>
-</head>
-<body>
-  <h1>Item List</h1>
-  <div class="form-container">
-    <input type="text" id="itemName" placeholder="Enter item name">
-    <input type="number" id="itemPrice" placeholder="Enter price">
-    <button onclick="addItem()">Add Item</button>
-    <ul id="itemList"></ul>
-  </div>
+# INAI — Connecting People. Creating Impact.
 
-  <script>
-    function addItem() {
-      const name = document.getElementById('itemName').value;
-      const price = document.getElementById('itemPrice').value;
+INAI is a community support and social-impact technology platform for Tamil Nadu, piloting in
+**Tiruvannamalai**. It connects people who need support with neighbours, volunteers, verified NGOs,
+donors, and community organizations — with verified initiatives and transparent progress reporting.
 
-      if (name && price) {
-        const li = document.createElement('li');
-        li.innerHTML = `<span>${name}</span> <span class="price">₹${price}</span>`;
-        document.getElementById('itemList').appendChild(li);
+## Features
+- **Public website**: Home, About, Explore Initiatives (filter/search), How It Works, Volunteer,
+  Verified Organizations, Transparency, Contact — in **English and Tamil**.
+- **Accounts & dashboards**: Secure registration/login, role-based dashboards, editable profiles.
+- **Support requests**: Education, community, emergency, accessibility, and basic-needs requests
+  with urgency, district, and three privacy levels. Public listings strip sensitive fields.
+- **Volunteer network**: Application with interests, availability, and skills; admin review.
+- **Organization portal**: Profile creation, verification workflow, initiative proposals, progress reports.
+- **Admin dashboard**: User/role management, request triage, organization verification, initiative
+  approval, volunteer review, impact reports, and audit logs.
+- **Transparency**: Public approved initiatives, admin-verified progress updates, published impact reports.
+- **Financial readiness**: Donation/payment collection intentionally disabled pending legal & financial review.
 
-        // Clear inputs
-        document.getElementById('itemName').value = '';
-        document.getElementById('itemPrice').value = '';
-      } else {
-        alert("Please enter both item name and price!");
-      }
-    }
-  </script>
-</body>
-</html>
+## Get started
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Without Supabase credentials, INAI runs in **local mode** using a file-backed JSON store in
+`.data/store.json` with scrypt password hashing and HMAC-signed session cookies. Seed accounts:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@local.inai` | `Admin@12345` |
+| Organization | `org@local.inai` | `Org@12345` |
+| Volunteer | `volunteer@local.inai` | `Volunteer@12345` |
+| Resident | `resident@local.inai` | `Resident@12345` |
+
+To use hosted Supabase, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and
+`SUPABASE_SERVICE_ROLE_KEY`, then apply `supabase/migrations/` (see `DATABASE.md`).
+
+## Quality checks
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+See `ARCHITECTURE.md`, `SECURITY.md`, `DATABASE.md`, and `DEPLOYMENT.md` for details.
